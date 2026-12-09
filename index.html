@@ -297,10 +297,21 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 .prof{display:flex;align-items:center;gap:12px}
 
 /* Widget góc phải, thông báo gói, tuyết */
-#wg{position:absolute;top:calc(var(--mb) + 14px + var(--st));left:14px;z-index:20;display:flex;flex-direction:column;gap:10px;width:200px;pointer-events:none}
+#wg{position:absolute;inset:0;z-index:3;pointer-events:none}
 #wn{position:absolute;right:14px;bottom:calc(86px + var(--sb));z-index:9000;width:300px;max-width:calc(100% - 28px);pointer-events:none}
 #os.dockhide #wn{bottom:calc(14px + var(--sb))}
-.wgc{pointer-events:auto;position:relative;color:#fff;border-radius:18px;padding:12px 14px;background:rgba(24,26,36,.55);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:.85rem;line-height:1.4}
+.wgc{pointer-events:auto;position:absolute;cursor:grab;color:#fff;border-radius:24px;padding:14px 16px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9);border:1px solid rgba(255,255,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);font-size:.85rem;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.28);user-select:none;touch-action:none;transition:transform .15s,box-shadow .15s}
+#wn .wgc{position:relative;cursor:default;touch-action:auto}
+.wgc.drag{cursor:grabbing;transform:scale(1.03);box-shadow:0 22px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6);transition:none}
+.wgc .hv{opacity:0;transition:opacity .2s}.wgc:hover .hv{opacity:1}
+.w-clock{padding:12px;display:grid;place-items:center}.w-clock svg{width:100%;height:auto;display:block}
+.w-noel{background:linear-gradient(135deg,rgba(179,18,43,.72),rgba(15,77,46,.72))}
+.wxt{font-size:2.3rem;font-weight:300;line-height:1.05;margin:2px 0}.wxn{font-weight:700}.wxs{opacity:.85;font-size:.78rem}
+.up-i{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid rgba(255,255,255,.16);font-size:.8rem}.up-i span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up-i small{opacity:.8;white-space:nowrap}
+.w-photo{padding:0;height:150px;overflow:hidden}.w-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.w-photo img.on{opacity:1}
+.w-photo .hv{position:absolute;bottom:8px;left:8px;z-index:2}.w-photo .ph0{height:100%;display:grid;place-items:center;text-align:center;opacity:.85;padding:10px}
+.w-note textarea{width:100%;height:110px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:14px;resize:none;margin:6px 0 0;padding:8px 10px;font-size:.85rem;user-select:text;touch-action:auto}
+.w-note textarea::placeholder{color:rgba(255,255,255,.6)}
 .wgc b{font-size:.95rem}
 .wgc .big{font-size:2rem;font-weight:800;line-height:1.1;margin:2px 0}
 .wgc button{border:0;border-radius:10px;padding:6px 10px;font-size:.78rem;background:rgba(255,255,255,.2);color:#fff;margin-top:8px;margin-right:6px}
@@ -327,6 +338,28 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20000;display:flex;align-items:center;justify-content:center;padding:15px}
 .toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#1e8449;color:#fff;padding:10px 16px;border-radius:10px;z-index:30000;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:.95rem}
 .toast.bad{background:#c0392b}
+/* ===== Liquid glass ===== */
+.win{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(38px) saturate(2);backdrop-filter:blur(38px) saturate(2);border:1px solid rgba(255,255,255,.55);border-radius:22px;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 30px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.2)}
+.win:not(.act){box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 12px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.6)}
+.win.max{border-radius:0}
+.win header{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.14));border-bottom:1px solid rgba(255,255,255,.4);height:50px;color:#202026}
+.win:not(.act) header{background:rgba(255,255,255,.2)}
+.win header .tl{background:rgba(255,255,255,.42);padding:6px 10px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.12)}
+.win .body{background:transparent}
+#dock{background:linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.52);border-radius:30px;-webkit-backdrop-filter:blur(34px) saturate(2.1);backdrop-filter:blur(34px) saturate(2.1);box-shadow:0 18px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18)}
+#menu{background:linear-gradient(rgba(40,40,56,.5),rgba(24,24,36,.55));border:1px solid rgba(255,255,255,.32);border-radius:30px;-webkit-backdrop-filter:blur(40px) saturate(2);backdrop-filter:blur(40px) saturate(2);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+#mbm{background:rgba(250,250,254,.62);border:1px solid rgba(255,255,255,.6);border-radius:16px;-webkit-backdrop-filter:blur(38px) saturate(2);backdrop-filter:blur(38px) saturate(2);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+#dtog{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+/* Giao diện tối */
+#os.dark .win{background:rgba(24,24,28,.68);border-color:rgba(255,255,255,.16);box-shadow:0 0 0 .5px rgba(0,0,0,.5),0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05)}
+#os.dark .win:not(.act){box-shadow:0 0 0 .5px rgba(0,0,0,.5),0 12px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+#os.dark .win header{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.03));border-bottom-color:rgba(255,255,255,.1);color:#f2f2f5}
+#os.dark .win:not(.act) header{background:rgba(255,255,255,.05)}
+#os.dark .win header .tl{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+#os.dark .win .body{filter:url(#dkf) hue-rotate(180deg)}
+#os.dark .win .body :is(img,video,canvas,iframe,.av,.aic,.avt){filter:hue-rotate(180deg) url(#dki)}
+#os.dark #mbm{background:rgba(44,44,50,.7);border-color:rgba(255,255,255,.16);color:#f2f2f5}
+#os.dark #mbm hr{border-top-color:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -368,12 +401,14 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
  </div>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="dkf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-.84 0 0 0 .92  0 -.84 0 0 .92  0 0 -.84 0 .92  0 0 0 1 0"/></filter><filter id="dki" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-1.1905 0 0 0 1.0952  0 -1.1905 0 0 1.0952  0 0 -1.1905 0 1.0952  0 0 0 1 0"/></filter></defs></svg>
 <div id="os" hidden>
  <div id="mb">
   <button class="mi ic" id="mlogo" aria-label="Menu hệ thống"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/></svg></button>
   <button class="mi" id="mapp">Màn hình chính</button>
   <button class="mi mm" data-m="file">Tệp</button><button class="mi mm" data-m="view">Xem</button><button class="mi mm" data-m="win">Cửa sổ</button><button class="mi mm" data-m="help">Trợ giúp</button>
   <span class="sp"></span>
+  <button class="mi ic" id="mwg" aria-label="Widget"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7" stroke-linecap="round"/></svg></button>
   <button class="mi ic" id="msrch" aria-label="Tìm ứng dụng"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
   <button class="mi ic" id="mcc" aria-label="Trung tâm điều khiển"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button>
   <span id="clock"></span>
@@ -511,7 +546,7 @@ async function enter(session) {
   buildDesktop();
   tick(); setInterval(tick, 1000);
   startDM();
-  initMb(); setSnow(snowOn()); renderWidgets(); checkPlan();
+  initMb(); applyTheme(); setSnow(snowOn()); renderWidgets(); checkPlan();
   setInterval(() => { renderWidgets(); checkPlan(); setSnow(snowOn()); }, 3600e3);
   if (!me) openApp('settings');
 }
@@ -519,6 +554,7 @@ const tick = () => {
   const d = new Date();
   $('clock').textContent = d.toLocaleDateString('vi-VN', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/,/g, '') + '  ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false });
   $('clock').title = d.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  if (typeof tickClock === 'function') tickClock();
 };
 
 /* ---- Tiện ích dùng chung ---- */
@@ -618,14 +654,116 @@ const noelDays = () => {
 const snowOn = () => { const v = lsGet('noel_snow', ''); return v === '' ? noelSeason() : v === '1'; };
 const cdOn = () => { const v = lsGet('noel_cd', ''); return v === '' ? noelSeason() : v === '1'; };
 const noelText = d => d === 0 ? 'Giáng sinh vui vẻ! 🎅' : d === 1 ? 'Ngày mai là Noel!' : 'ngày nữa đến Giáng sinh';
+const WGD = { clock: { n: 'Đồng hồ', w: 150, d: '1' }, cal: { n: 'Lịch', w: 200 }, weather: { n: 'Thời tiết', w: 200, d: '1' }, up: { n: 'Sắp tới của lớp', w: 230, d: '1' }, noel: { n: 'Đếm ngược Noel', w: 200 }, photo: { n: 'Ảnh', w: 230, d: '0' }, note: { n: 'Ghi chú nhanh', w: 220, d: '0' } };
+const wgOn = id => id === 'cal' ? calOn() : id === 'noel' ? (cdOn() && noelDays() !== null) : lsGet('wg_' + id, WGD[id].d) === '1';
+const wgToggle = id => {
+  if (id === 'cal') lsSet('wg_cal', calOn() ? '0' : '1');
+  else if (id === 'noel') lsSet('noel_cd', cdOn() ? '0' : '1');
+  else lsSet('wg_' + id, wgOn(id) ? '0' : '1');
+  renderWidgets();
+};
+const wgPos = () => { try { return JSON.parse(lsGet('wg_pos', '{}')) || {}; } catch (e) { return {}; } };
+const clockSvg = () => {
+  let t = ''; for (let i = 0; i < 12; i++) { const m = i % 3 === 0; t += `<line x1="50" y1="7" x2="50" y2="${m ? 14 : 11}" transform="rotate(${i * 30} 50 50)" stroke="rgba(255,255,255,${m ? .95 : .5})" stroke-width="${m ? 2.2 : 1.2}" stroke-linecap="round"/>`; }
+  return `<svg viewBox="0 0 100 100" class="aclk">${t}<line class="hh" x1="50" y1="50" x2="50" y2="27" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><line class="mh" x1="50" y1="50" x2="50" y2="16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><line class="sh" x1="50" y1="57" x2="50" y2="13" stroke="#ff9f0a" stroke-width="1.2" stroke-linecap="round"/><circle cx="50" cy="50" r="2.8" fill="#ff9f0a"/></svg>`;
+};
+function tickClock() {
+  document.querySelectorAll('.aclk').forEach(v => {
+    const d = new Date(), sec = d.getSeconds(), min = d.getMinutes() + sec / 60, h = (d.getHours() % 12) + min / 60;
+    v.querySelector('.hh').setAttribute('transform', `rotate(${h * 30} 50 50)`);
+    v.querySelector('.mh').setAttribute('transform', `rotate(${min * 6} 50 50)`);
+    v.querySelector('.sh').setAttribute('transform', `rotate(${sec * 6} 50 50)`);
+  });
+}
+const WXC = c => c === 0 ? ['☀️', 'Trời quang'] : c <= 2 ? ['🌤️', 'Ít mây'] : c === 3 ? ['☁️', 'Nhiều mây'] : c <= 48 ? ['🌫️', 'Sương mù'] : c <= 57 ? ['🌦️', 'Mưa phùn'] : c <= 67 ? ['🌧️', 'Mưa'] : c <= 77 ? ['❄️', 'Tuyết'] : c <= 82 ? ['🌦️', 'Mưa rào'] : ['⛈️', 'Giông bão'];
+async function loadWeather(c) {
+  const box = c.querySelector('.wxb'); if (!box) return;
+  let loc = { lat: 10.82, lon: 106.63, name: 'TP. Hồ Chí Minh' }; try { loc = JSON.parse(lsGet('wx_loc', '')) || loc; } catch (e) {}
+  const paint = d => {
+    const [ic, tx] = WXC(d.current.weather_code);
+    box.innerHTML = `<div class="wxn">${esc(loc.name)}</div><div class="wxt">${Math.round(d.current.temperature_2m)}°</div><div class="wxs">${ic} ${tx}<br>C: ${Math.round(d.daily.temperature_2m_max[0])}° · T: ${Math.round(d.daily.temperature_2m_min[0])}°</div>`; layoutWgs();
+  };
+  let cache = null; try { cache = JSON.parse(lsGet('wx_cache', '')); } catch (e) {}
+  if (cache && Date.now() - cache.t < 18e5 && cache.k === loc.lat + ',' + loc.lon) return paint(cache.d);
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+    const d = await r.json(); lsSet('wx_cache', JSON.stringify({ t: Date.now(), k: loc.lat + ',' + loc.lon, d })); paint(d);
+  } catch (e) { box.innerHTML = '<div class="wxs">Không tải được thời tiết.</div>'; }
+}
+async function loadUpcoming(c) {
+  const box = c.querySelector('.upl'); if (!box) return;
+  try {
+    const today = new Date().toLocaleDateString('sv-SE');
+    const { data, error } = await sb.from('board').select('title,kind,due').gte('due', today).order('due', { ascending: true }).limit(4);
+    if (error) throw error;
+    box.innerHTML = (data || []).map(b => { const dd = Math.round((new Date(b.due + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5); return `<div class="up-i"><span>${esc(((KINDS[b.kind] || KINDS.tb)[0]) + ' ' + b.title)}</span><small>${dd === 0 ? 'hôm nay' : dd + ' ngày'}</small></div>`; }).join('') || '<div class="wxs">Chưa có lịch sắp tới.</div>'; layoutWgs();
+  } catch (e) { box.innerHTML = '<div class="wxs">Chưa có dữ liệu.</div>'; }
+}
+const wgPhotos = () => { try { return JSON.parse(lsGet('wg_photos', '[]')) || []; } catch (e) { return []; } };
+const toDataUrl = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+function wgPhoto(c) {
+  const ph = wgPhotos(), pick = c.querySelector('input[type=file]');
+  c.querySelector('.padd').onclick = () => pick.click();
+  const cl = c.querySelector('.pclr'); if (cl) cl.onclick = () => { lsSet('wg_photos', '[]'); renderWidgets(); };
+  pick.onchange = async () => {
+    const cur = wgPhotos();
+    for (const f of [...pick.files].slice(0, 6)) { if (cur.length >= 6) break; cur.push(await toDataUrl(await shrinkImage(f, 520, .72))); }
+    try { localStorage.setItem('wg_photos', JSON.stringify(cur)); } catch (e) { toast('Bộ nhớ trình duyệt đầy, hãy xóa bớt ảnh.', true); }
+    renderWidgets();
+  };
+  const im = c.querySelectorAll('img'); if (im.length > 1) { let i = 0; wgTimers.push(setInterval(() => { im[i].classList.remove('on'); i = (i + 1) % im.length; im[i].classList.add('on'); }, 7000)); }
+}
+const WGR = {
+  clock: () => clockSvg(),
+  cal: () => {
+    const n = new Date(), mo = n.getMonth(), off = (new Date(n.getFullYear(), mo, 1).getDay() + 6) % 7, dim = new Date(n.getFullYear(), mo + 1, 0).getDate();
+    const cells = Array(off).fill('<i></i>'); for (let i = 1; i <= dim; i++) cells.push(`<i class="${i === n.getDate() ? 'td' : ''}">${i}</i>`);
+    return `<b class="cal-t" style="font-size:.7rem;color:#ff6a62;letter-spacing:.05em">THÁNG ${mo + 1}</b><div class="cg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(x => `<em>${x}</em>`).join('')}${cells.join('')}</div>`;
+  },
+  weather: () => '<div class="wxb"><div class="wxs">Đang tải thời tiết…</div></div><button class="hv" title="Dùng vị trí của tôi">📍 Vị trí của tôi</button>',
+  up: () => '<b>📌 Sắp tới</b><div class="upl" style="margin-top:6px"><div class="wxs">Đang tải…</div></div>',
+  noel: () => { const d = noelDays(); return `<b>🎄 Noel ${new Date().getFullYear()}</b><div class="big">${d <= 1 ? '🎅' : d}</div>${noelText(d)}`; },
+  photo: () => { const p = wgPhotos(); return (p.length ? p.map((u, i) => `<img src="${u}" class="${i ? '' : 'on'}" alt="">`).join('') : '<div class="ph0">🖼️<br>Thêm ảnh của bạn<br><small>(tối đa 6 ảnh, lưu trên máy này)</small></div>') + '<div class="hv"><button class="padd">＋ Ảnh</button>' + (p.length ? '<button class="pclr">Xóa</button>' : '') + '</div><input type="file" accept="image/*" multiple hidden>'; },
+  note: () => '<b>📝 Ghi chú nhanh</b><textarea placeholder="Viết gì đó…"></textarea>'
+};
+const WGA = {
+  weather: c => { loadWeather(c); const b = c.querySelector('.hv'); if (b) b.onclick = () => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { lsSet('wx_loc', JSON.stringify({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2), name: 'Vị trí của bạn' })); renderWidgets(); }, () => toast('Không lấy được vị trí.', true)) : toast('Trình duyệt không hỗ trợ định vị.', true); },
+  up: c => loadUpcoming(c), photo: c => wgPhoto(c),
+  note: c => { const t = c.querySelector('textarea'); t.value = lsGet('wg_note', ''); t.oninput = () => lsSet('wg_note', t.value); }
+};
+let wgTimers = [];
+function wgDrag(c, id) {
+  c.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,textarea,input,a')) return;
+    const sx = e.clientX, sy = e.clientY, ox = c.offsetLeft, oy = c.offsetTop; c.classList.add('drag');
+    const mv = ev => { c.style.left = Math.max(0, Math.min(innerWidth - c.offsetWidth, ox + ev.clientX - sx)) + 'px'; c.style.top = Math.max(MBH(), Math.min(innerHeight - c.offsetHeight, oy + ev.clientY - sy)) + 'px'; };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); c.classList.remove('drag'); const p = wgPos(); p[id] = [c.offsetLeft, c.offsetTop]; lsSet('wg_pos', JSON.stringify(p)); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+}
 function renderWidgets() {
   const wg = $('wg'); if (!wg) return;
-  const d = noelDays();
-  const n = new Date(), y = n.getFullYear(), mo = n.getMonth(), off = (new Date(y, mo, 1).getDay() + 6) % 7, dim = new Date(y, mo + 1, 0).getDate();
-  const cells = Array(off).fill('<i></i>'); for (let i = 1; i <= dim; i++) cells.push(`<i class="${i === n.getDate() ? 'td' : ''}">${i}</i>`);
-  const cal = calOn() ? `<div class="wgc cal"><b>THÁNG ${mo + 1}</b><div class="cg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(x => `<em>${x}</em>`).join('')}${cells.join('')}</div></div>` : '';
-  wg.innerHTML = cal + ((cdOn() && d !== null) ? `<div class="wgc noel"><b>🎄 Noel ${new Date().getFullYear()}</b><div class="big">${d <= 1 ? '🎅' : d}</div>${noelText(d)}</div>` : '');
+  wgTimers.forEach(clearInterval); wgTimers = []; wg.innerHTML = '';
+  if (innerWidth < 900) return;
+  Object.keys(WGD).filter(wgOn).forEach(id => {
+    const c = document.createElement('div'); c.className = 'wgc w-' + id; c.dataset.id = id; c.style.width = WGD[id].w + 'px';
+    c.innerHTML = WGR[id](); wg.appendChild(c);
+    wgDrag(c, id); if (WGA[id]) WGA[id](c);
+  });
+  layoutWgs(); tickClock();
 }
+/* Xếp widget chưa được kéo thành cột bên trái; chạy lại khi nội dung tải xong để không đè nhau */
+function layoutWgs() {
+  const pos = wgPos(); let x = 14, y = MBH() + 14;
+  document.querySelectorAll('#wg .wgc').forEach(c => {
+    const id = c.dataset.id, p = pos[id];
+    if (p) { c.style.left = Math.max(0, Math.min(innerWidth - c.offsetWidth, p[0])) + 'px'; c.style.top = Math.max(MBH(), Math.min(innerHeight - c.offsetHeight, p[1])) + 'px'; return; }
+    if (y + c.offsetHeight > innerHeight - RS() - 10 && y > MBH() + 14) { y = MBH() + 14; x += WGD[id].w + 14; }
+    c.style.left = x + 'px'; c.style.top = y + 'px'; y += c.offsetHeight + 12;
+  });
+}
+let wgRz = 0; addEventListener('resize', () => { clearTimeout(wgRz); wgRz = setTimeout(() => $('os') && !$('os').hidden && renderWidgets(), 250); });
+const wgItems = () => Object.keys(WGD).map(id => [tgl(wgOn(id), WGD[id].n + (id === 'noel' && noelDays() === null ? ' (hết mùa)' : '')), () => wgToggle(id)]).concat(['-', ['Đặt lại vị trí widget', () => { lsSet('wg_pos', '{}'); renderWidgets(); }]]);
 const noelBanner = () => {
   const d = noelDays();
   return (cdOn() && d !== null) ? `<div class="prod bp" style="background:linear-gradient(135deg,#b3122b,#0f4d2e);color:#fff;border:0">🎄 ${d <= 1 ? noelText(d) : 'Còn <b>' + d + ' ngày</b> đến Noel'}</div>` : '';
@@ -744,7 +882,10 @@ function openMb(btn, items, right) {
 const calOn = () => lsGet('wg_cal', '1') === '1';
 const tgl = (on, t) => (on ? '✓  ' : '     ') + t;
 const closeAct = () => { const k = activeKey(); if (k) wins[k].w.querySelector('.x').click(); };
+const isDark = () => lsGet('theme', 'light') === 'dark';
+const applyTheme = () => $('os').classList.toggle('dark', isDark());
 const viewItems = () => [
+  [tgl(isDark(), 'Giao diện tối'), () => { lsSet('theme', isDark() ? 'light' : 'dark'); applyTheme(); }], '-',
   [tgl(snowOn(), 'Tuyết rơi'), () => { const v = !snowOn(); lsSet('noel_snow', v ? '1' : '0'); setSnow(v); }],
   [tgl(cdOn(), 'Đếm ngược Noel'), () => { lsSet('noel_cd', cdOn() ? '0' : '1'); renderWidgets(); }],
   [tgl(calOn(), 'Lịch trên màn hình'), () => { lsSet('wg_cal', calOn() ? '0' : '1'); renderWidgets(); }],
@@ -766,6 +907,7 @@ function initMb() {
     openMb($('mapp'), k ? [['Ẩn ' + APPS[k].n, () => hide(k)], ['Đóng ' + APPS[k].n, closeAct], '-', ['Tất cả ứng dụng', toggleMenu]] : [['Tất cả ứng dụng', toggleMenu], ['Cài đặt…', () => openApp('settings')]]); };
   document.querySelectorAll('#mb .mm').forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.dataset.m;
     openMb(b, m === 'file' ? [['Mở ứng dụng…', toggleMenu], ['Đóng cửa sổ', closeAct]] : m === 'view' ? viewItems() : m === 'win' ? winItems() : [['Giới thiệu GNwebOS', about], ['Cài đặt…', () => openApp('settings')]]); });
+  $('mwg').onclick = e => { e.stopPropagation(); openMb($('mwg'), wgItems(), true); };
   $('msrch').onclick = e => { e.stopPropagation(); closeMb(); toggleMenu(); };
   $('mcc').onclick = e => { e.stopPropagation(); openMb($('mcc'), viewItems().concat(['-', ['Cài đặt hệ thống…', () => openApp('settings')]]), true); };
   addEventListener('pointerdown', e => { if (!e.target.closest('#mb,#mbm')) closeMb(); });
