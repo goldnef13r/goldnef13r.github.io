@@ -32,7 +32,7 @@ label{font-size:.9rem;font-weight:700}
 #msg.ok{color:#1e8449}
 
 /* OS */
-#os{height:100%;position:relative;--mb:28px;--rsv:calc(78px + var(--sb))}
+#os{height:100%;position:relative;--mb:28px;--rsv:calc(84px + var(--sb))}
 #os.dockhide{--rsv:var(--sb)}
 #desk{position:absolute;inset:calc(var(--st) + var(--mb)) 0 0 0}
 .ico{position:absolute;touch-action:none;user-select:none;width:84px;background:none;border:0;color:#fff;font-size:.78rem;text-align:center;padding:6px 2px;border-radius:14px;text-shadow:0 1px 3px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:500}
@@ -42,12 +42,12 @@ label{font-size:.9rem;font-weight:700}
 .ico .nm{line-height:1.15;max-width:80px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
 /* Dock nổi */
-#dock{position:absolute;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:22px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.38);box-shadow:0 14px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45);max-width:calc(100% - 16px);transition:transform .3s ease}
+#dock{position:absolute;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:26px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.38);box-shadow:0 14px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45);max-width:calc(100% - 16px);transition:transform .3s ease}
 #os.dockhide #dock{transform:translate(-50%,calc(100% + 24px))}
 #tasks{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:0;padding:54px 2px 8px;margin:-54px 0 -8px;pointer-events:none}
 #tasks .dk{pointer-events:auto}
 #tasks::-webkit-scrollbar{display:none}
-.dk{position:relative;width:46px;height:46px;flex:none;border-radius:12px;transform-origin:50% 100%;border:0;padding:0;display:grid;place-items:center;color:#fff;transition:transform .15s;box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.dk{position:relative;width:50px;height:50px;flex:none;border-radius:13px;transform-origin:50% 100%;border:0;padding:0;display:grid;place-items:center;color:#fff;transition:transform .15s;box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35)}
 .dk:hover{transform:translateY(-4px) scale(1.06)}
 @media (hover:hover){
  .dk{transition:transform .16s cubic-bezier(.3,.8,.4,1.2)}
@@ -65,7 +65,10 @@ label{font-size:.9rem;font-weight:700}
 #dsep{width:1px;height:34px;background:rgba(255,255,255,.35);flex:none;margin:0 2px}
 #clock{color:#fff;font-weight:500;font-size:.8rem;white-space:nowrap;padding:0 4px;font-variant-numeric:tabular-nums;flex:none;text-transform:capitalize}
 /* Thanh menu kiểu macOS */
-#mb{position:absolute;top:0;left:0;right:0;z-index:9997;height:calc(var(--mb) + var(--st));padding:var(--st) 10px 0;display:flex;align-items:center;gap:2px;color:#fff;font-size:.8rem;background:rgba(20,20,30,.32);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 .5px 0 rgba(255,255,255,.18);text-shadow:0 1px 2px rgba(0,0,0,.35);user-select:none}
+#mb{position:absolute;top:0;left:0;right:0;z-index:9997;height:calc(var(--mb) + var(--st));padding:var(--st) 10px 0;display:flex;align-items:center;gap:2px;color:#fff;font-size:.8rem;background:rgba(10,10,16,.38);-webkit-backdrop-filter:blur(28px) saturate(1.9);backdrop-filter:blur(28px) saturate(1.9);box-shadow:0 .5px 0 rgba(255,255,255,.14);text-shadow:0 1px 2px rgba(0,0,0,.3);user-select:none}
+#mb .mm{font-weight:400}
+#mb .ic{padding:3px 7px}
+@media (max-width:760px){#mb .mm{display:none}}
 #mb .mi{background:none;border:0;color:#fff;font:inherit;font-weight:500;padding:3px 9px;border-radius:5px;display:flex;align-items:center;gap:6px;white-space:nowrap;text-shadow:inherit;height:22px}
 #mb .mi:hover,#mb .mi.on{background:rgba(255,255,255,.22)}
 #mb #mapp{font-weight:800;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
@@ -74,7 +77,7 @@ label{font-size:.9rem;font-weight:700}
 #mbm button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 10px;border-radius:5px;font-size:.84rem;font-weight:400;color:inherit}
 #mbm button:hover{background:#2f6df6;color:#fff}
 #mbm hr{border:0;border-top:1px solid rgba(0,0,0,.14);margin:4px 8px}
-#dtog{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(56px + var(--sb));z-index:9999;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(24,26,36,.88);color:#fff;display:grid;place-items:center;padding:0;transition:bottom .3s ease}
+#dtog{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(62px + var(--sb));z-index:9999;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(24,26,36,.88);color:#fff;display:grid;place-items:center;padding:0;transition:bottom .3s ease}
 #dtog:hover{background:rgba(60,64,84,.95)}
 #dtog svg{transition:transform .3s}
 #os.dockhide #dtog{bottom:calc(8px + var(--sb))}
@@ -94,7 +97,7 @@ label{font-size:.9rem;font-weight:700}
 #menu .mf button:hover{background:#e0555a}
 
 /* Win */
-.win{position:absolute;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 24px 64px rgba(0,0,0,.4),0 5px 14px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden;width:480px;max-width:100%;height:440px;max-height:calc(100% - var(--rsv,78px) - var(--mb));min-width:300px;min-height:220px}
+.win{position:absolute;background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 24px 64px rgba(0,0,0,.4),0 5px 14px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden;width:480px;max-width:100%;height:440px;max-height:calc(100% - var(--rsv,78px) - var(--mb));min-width:300px;min-height:220px}
 .rz{position:absolute;z-index:6;touch-action:none}
 .rz[data-d=n]{top:0;left:12px;right:12px;height:5px;cursor:ns-resize}
 .rz[data-d=s]{bottom:0;left:12px;right:12px;height:6px;cursor:ns-resize}
@@ -105,13 +108,19 @@ label{font-size:.9rem;font-weight:700}
 .rz[data-d=se]{bottom:0;right:0;width:16px;height:16px;cursor:nwse-resize}
 .rz[data-d=sw]{bottom:0;left:0;width:12px;height:12px;cursor:nesw-resize}
 .win.max .rz{display:none}
-.win header{background:linear-gradient(#f1f1f3,#dedee2);color:#3a3a40;padding:0 14px;height:40px;flex:none;position:relative;display:flex;align-items:center;border-bottom:1px solid #c6c6cc;cursor:move;touch-action:none;user-select:none}
+.win header{background:rgba(250,250,252,.94);color:#2a2a30;padding:0 15px;height:44px;flex:none;position:relative;display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.09);cursor:move;touch-action:none;user-select:none}
 .win header .tl{display:flex;gap:8px;position:relative;z-index:2}
-.win header .tl button{width:14px;height:14px;border-radius:50%;padding:0;border:.5px solid rgba(0,0,0,.22);font-size:0;display:grid;place-items:center;line-height:1}
+.win header .tl button{width:13px;height:13px;border-radius:50%;padding:0;border:.5px solid rgba(0,0,0,.18);font-size:0;display:grid;place-items:center;line-height:1}
 .win header .tl .x{background:#ff5f57}.win header .tl .mn{background:#febc2e}.win header .tl .mx{background:#28c840}
-.win header .tl button::after{font-size:10px;font-weight:800;color:rgba(0,0,0,.55);opacity:0;line-height:1}
+.win header .tl button::after{font-size:9px;font-weight:800;color:rgba(0,0,0,.55);opacity:0;line-height:1}
 .win header .tl:hover button::after{opacity:1}
 .win header .tl .x::after{content:'×'}.win header .tl .mn::after{content:'–'}.win header .tl .mx::after{content:'+'}
+.win:not(.act){box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.22)}
+.win:not(.act) header{background:rgba(240,240,243,.96)}
+.win:not(.act) .wt{opacity:.5}
+.win:not(.act) .tl button{background:#d4d4d9!important}
+.win:not(.act) .tl:hover .x{background:#ff5f57!important}.win:not(.act) .tl:hover .mn{background:#febc2e!important}.win:not(.act) .tl:hover .mx{background:#28c840!important}
+.win header .wt svg{display:none}
 .win .body{padding:14px;overflow:auto;flex:1}
 .win.max{left:0!important;top:calc(var(--st) + var(--mb))!important;width:100%!important;height:calc(100% - var(--rsv,78px) - var(--st) - var(--mb))!important;max-height:none;max-width:none;border-radius:0;resize:none}
 
@@ -196,7 +205,7 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 
 /* Ứng dụng: dùng chung */
 .av{border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#7f8cff,#4b3ac8);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none;overflow:hidden}
-.win header .wt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.86rem;pointer-events:none;padding:0 70px}
+.win header .wt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.88rem;pointer-events:none;padding:0 70px}
 .msgs{height:auto;flex:1;min-height:120px}
 .mrow{display:flex;gap:6px;align-items:flex-end;align-self:flex-start;max-width:90%}
 .mrow.me{align-self:flex-end;flex-direction:row-reverse}
@@ -288,7 +297,7 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 .prof{display:flex;align-items:center;gap:12px}
 
 /* Widget góc phải, thông báo gói, tuyết */
-#wg{position:absolute;top:calc(var(--mb) + 14px + var(--st));right:14px;z-index:20;display:flex;flex-direction:column;gap:10px;width:200px;pointer-events:none}
+#wg{position:absolute;top:calc(var(--mb) + 14px + var(--st));left:14px;z-index:20;display:flex;flex-direction:column;gap:10px;width:200px;pointer-events:none}
 #wn{position:absolute;right:14px;bottom:calc(86px + var(--sb));z-index:9000;width:300px;max-width:calc(100% - 28px);pointer-events:none}
 #os.dockhide #wn{bottom:calc(14px + var(--sb))}
 .wgc{pointer-events:auto;position:relative;color:#fff;border-radius:18px;padding:12px 14px;background:rgba(24,26,36,.55);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:.85rem;line-height:1.4}
@@ -300,7 +309,14 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 .wgc.warn{background:rgba(176,48,28,.82)}
 .wgc.noel{background:linear-gradient(135deg,rgba(179,18,43,.78),rgba(15,77,46,.78))}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-@media (max-width:640px){#wg{display:none}#wn{left:8px;right:8px;width:auto}}
+@media (max-width:900px){#wg{display:none}}
+@media (max-width:640px){#wn{left:8px;right:8px;width:auto}}
+.wgc.cal{background:rgba(20,20,28,.5)}
+.cal b{font-size:.7rem;color:#ff6a62;letter-spacing:.05em}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.68rem;margin-top:6px}
+.cg em{font-style:normal;opacity:.55}
+.cg i{font-style:normal;border-radius:50%;aspect-ratio:1;display:grid;place-items:center}
+.cg i.td{background:#ff453a;font-weight:700}
 .sty-warn{color:#c0392b;font-weight:700}
 .santa-r{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
 .santa-r span{flex:1}
@@ -354,9 +370,12 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 
 <div id="os" hidden>
  <div id="mb">
-  <button class="mi" id="mlogo" aria-label="Menu hệ thống"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z" opacity=".95"/></svg><b>GNwebOS</b></button>
+  <button class="mi ic" id="mlogo" aria-label="Menu hệ thống"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/></svg></button>
   <button class="mi" id="mapp">Màn hình chính</button>
+  <button class="mi mm" data-m="file">Tệp</button><button class="mi mm" data-m="view">Xem</button><button class="mi mm" data-m="win">Cửa sổ</button><button class="mi mm" data-m="help">Trợ giúp</button>
   <span class="sp"></span>
+  <button class="mi ic" id="msrch" aria-label="Tìm ứng dụng"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+  <button class="mi ic" id="mcc" aria-label="Trung tâm điều khiển"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button>
   <span id="clock"></span>
  </div>
  <div id="mbm" hidden></div>
@@ -602,7 +621,10 @@ const noelText = d => d === 0 ? 'Giáng sinh vui vẻ! 🎅' : d === 1 ? 'Ngày 
 function renderWidgets() {
   const wg = $('wg'); if (!wg) return;
   const d = noelDays();
-  wg.innerHTML = (cdOn() && d !== null) ? `<div class="wgc noel"><b>🎄 Noel ${new Date().getFullYear()}</b><div class="big">${d <= 1 ? '🎅' : d}</div>${noelText(d)}</div>` : '';
+  const n = new Date(), y = n.getFullYear(), mo = n.getMonth(), off = (new Date(y, mo, 1).getDay() + 6) % 7, dim = new Date(y, mo + 1, 0).getDate();
+  const cells = Array(off).fill('<i></i>'); for (let i = 1; i <= dim; i++) cells.push(`<i class="${i === n.getDate() ? 'td' : ''}">${i}</i>`);
+  const cal = calOn() ? `<div class="wgc cal"><b>THÁNG ${mo + 1}</b><div class="cg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(x => `<em>${x}</em>`).join('')}${cells.join('')}</div></div>` : '';
+  wg.innerHTML = cal + ((cdOn() && d !== null) ? `<div class="wgc noel"><b>🎄 Noel ${new Date().getFullYear()}</b><div class="big">${d <= 1 ? '🎅' : d}</div>${noelText(d)}</div>` : '');
 }
 const noelBanner = () => {
   const d = noelDays();
@@ -666,7 +688,9 @@ const WP = [
   'linear-gradient(135deg,#667eea,#764ba2)',
   'radial-gradient(circle at 20% 20%,#ffecd2,transparent 50%),radial-gradient(circle at 80% 80%,#fcb69f,transparent 50%),linear-gradient(135deg,#a1c4fd,#c2e9fb)',
   'radial-gradient(circle at 18% 12%,rgba(255,255,255,.35),transparent 38%),radial-gradient(circle at 85% 90%,rgba(255,215,120,.28),transparent 40%),linear-gradient(160deg,#b3122b,#7a0c1f 55%,#0f4d2e)',
-  'radial-gradient(circle at 80% 8%,rgba(255,255,255,.4),transparent 30%),linear-gradient(180deg,#0b1d3a,#12335c 60%,#2a5f8f)'
+  'radial-gradient(circle at 80% 8%,rgba(255,255,255,.4),transparent 30%),linear-gradient(180deg,#0b1d3a,#12335c 60%,#2a5f8f)',
+  'radial-gradient(90% 70% at 70% 20%,rgba(255,255,255,.55),transparent 60%),linear-gradient(165deg,#dfe7f1,#9db3cd 40%,#566f93 75%,#2d3d57)',
+  'radial-gradient(110% 80% at 18% 8%,#ffd9b0,transparent 55%),linear-gradient(160deg,#f6a5c0,#8e7cc3 55%,#3b4a8c)'
 ];
 function applyWallpaper() {
   const w = me?.wallpaper || '', s = document.body.style, m = /^preset:(\d+)$/.exec(w);
@@ -702,27 +726,51 @@ const wins = {}; let z = 10, me = null;
 const MBH = () => ($('mb') || {}).offsetHeight || 0;
 /* Thanh menu: tên ứng dụng đang dùng + menu thả xuống */
 function activeKey() { return Object.keys(wins).find(k => wins[k].t.classList.contains('on')) || null; }
-function updMb() { const k = activeKey(); const m = $('mapp'); if (m) m.textContent = k ? APPS[k].n : 'Màn hình chính'; closeMb(); }
+function updMb() {
+  const k = activeKey(), m = $('mapp'); if (m) m.textContent = k ? APPS[k].n : 'Màn hình chính';
+  Object.keys(wins).forEach(x => wins[x].w.classList.toggle('act', x === k));
+  closeMb();
+}
 function closeMb() { const m = $('mbm'); if (m) m.hidden = true; document.querySelectorAll('#mb .mi.on').forEach(b => b.classList.remove('on')); }
-function openMb(btn, items) {
+function openMb(btn, items, right) {
   const m = $('mbm');
   if (!m.hidden && btn.classList.contains('on')) return closeMb();
   closeMb(); btn.classList.add('on');
-  m.innerHTML = items.map(i => i === '-' ? '<hr>' : `<button data-i="${items.indexOf(i)}">${esc(i[0])}</button>`).join('');
-  m.style.left = btn.offsetLeft + 'px'; m.hidden = false;
+  m.innerHTML = items.map((i, n) => i === '-' ? '<hr>' : `<button data-i="${n}">${esc(i[0])}</button>`).join('');
+  if (right) { m.style.left = 'auto'; m.style.right = '8px'; } else { m.style.right = 'auto'; m.style.left = btn.offsetLeft + 'px'; }
+  m.hidden = false;
   m.onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = items[+b.dataset.i][1]; closeMb(); f(); };
 }
+const calOn = () => lsGet('wg_cal', '1') === '1';
+const tgl = (on, t) => (on ? '✓  ' : '     ') + t;
+const closeAct = () => { const k = activeKey(); if (k) wins[k].w.querySelector('.x').click(); };
+const viewItems = () => [
+  [tgl(snowOn(), 'Tuyết rơi'), () => { const v = !snowOn(); lsSet('noel_snow', v ? '1' : '0'); setSnow(v); }],
+  [tgl(cdOn(), 'Đếm ngược Noel'), () => { lsSet('noel_cd', cdOn() ? '0' : '1'); renderWidgets(); }],
+  [tgl(calOn(), 'Lịch trên màn hình'), () => { lsSet('wg_cal', calOn() ? '0' : '1'); renderWidgets(); }],
+  '-',
+  [tgl($('os').classList.contains('dockhide'), 'Tự ẩn Dock'), toggleDock],
+  [document.fullscreenElement ? 'Thoát toàn màn hình' : 'Vào toàn màn hình', () => document.fullscreenElement ? document.exitFullscreen() : (document.documentElement.requestFullscreen && document.documentElement.requestFullscreen())]
+];
+const winItems = () => {
+  const k = activeKey(), open = Object.keys(wins), a = [];
+  if (k) a.push(['Thu nhỏ', () => hide(k)], ['Phóng to / thu lại', () => wins[k].w.classList.toggle('max')], '-');
+  a.push(['Thu nhỏ tất cả', () => open.forEach(x => { if (!wins[x].min) hide(x); })]);
+  if (open.length) { a.push('-'); open.forEach(x => a.push([(x === k ? '✓  ' : '     ') + APPS[x].n, () => show(x)])); }
+  return a;
+};
 function initMb() {
-  $('mlogo').onclick = e => { e.stopPropagation(); openMb($('mlogo'), [
-    ['Giới thiệu GNwebOS', () => toast('GNwebOS · hệ điều hành web cho lớp học 🎓')], '-',
-    ['Cài đặt hệ thống…', () => openApp('settings')], ['Tất cả ứng dụng', () => toggleMenu()], '-',
-    ['Đăng xuất', () => logout()]]); };
+  const about = () => toast('GNwebOS · hệ điều hành web cho lớp học 🎓');
+  $('mlogo').onclick = e => { e.stopPropagation(); openMb($('mlogo'), [['Giới thiệu GNwebOS', about], '-', ['Cài đặt hệ thống…', () => openApp('settings')], ['Tất cả ứng dụng', toggleMenu], '-', ['Đăng xuất', logout]]); };
   $('mapp').onclick = e => { e.stopPropagation(); const k = activeKey();
-    openMb($('mapp'), k ? [['Ẩn ' + APPS[k].n, () => hide(k)], ['Đóng ' + APPS[k].n, () => wins[k].w.querySelector('.x').click()], '-', ['Tất cả ứng dụng', () => toggleMenu()]]
-                        : [['Tất cả ứng dụng', () => toggleMenu()], ['Cài đặt…', () => openApp('settings')]]); };
+    openMb($('mapp'), k ? [['Ẩn ' + APPS[k].n, () => hide(k)], ['Đóng ' + APPS[k].n, closeAct], '-', ['Tất cả ứng dụng', toggleMenu]] : [['Tất cả ứng dụng', toggleMenu], ['Cài đặt…', () => openApp('settings')]]); };
+  document.querySelectorAll('#mb .mm').forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.dataset.m;
+    openMb(b, m === 'file' ? [['Mở ứng dụng…', toggleMenu], ['Đóng cửa sổ', closeAct]] : m === 'view' ? viewItems() : m === 'win' ? winItems() : [['Giới thiệu GNwebOS', about], ['Cài đặt…', () => openApp('settings')]]); });
+  $('msrch').onclick = e => { e.stopPropagation(); closeMb(); toggleMenu(); };
+  $('mcc').onclick = e => { e.stopPropagation(); openMb($('mcc'), viewItems().concat(['-', ['Cài đặt hệ thống…', () => openApp('settings')]]), true); };
   addEventListener('pointerdown', e => { if (!e.target.closest('#mb,#mbm')) closeMb(); });
 }
-const RS = () => $('os').classList.contains('dockhide') ? 0 : 78;
+const RS = () => $('os').classList.contains('dockhide') ? 0 : 84;
 
 async function loadProfile() {
   const { data } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
@@ -763,7 +811,7 @@ function buildDesktop() {
   appKeys().forEach((k, i) => {
     const a = APPS[k], b = document.createElement('button'); b.className = 'ico'; b.dataset.k = k;
     b.innerHTML = `<span class="aic" style="background:${grad(a.c)}">${svg(a.i, 28)}</span><span class="nm">${esc(a.n)}</span>`;
-    const p = pos[k] || [14 + Math.floor(i / rows) * 92, 14 + (i % rows) * 100];
+    const p = pos[k] || [innerWidth >= 900 ? innerWidth - 98 - Math.floor(i / rows) * 92 : 14 + Math.floor(i / rows) * 92, 14 + (i % rows) * 100];
     b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px';
     b.addEventListener('pointerdown', e => {
       const sx = e.clientX, sy = e.clientY, ox = b.offsetLeft, oy = b.offsetTop; let moved = false;
@@ -1726,7 +1774,7 @@ function settingsApp(el) {
    <div class="sec"><h3>🎄 Noel &amp; hiệu ứng</h3>
     <div class="row" style="margin-top:0"><input type="checkbox" id="nsn"><label for="nsn" style="font-weight:400">Tuyết rơi trên màn hình</label></div>
     <div class="row"><input type="checkbox" id="ncd"><label for="ncd" style="font-weight:400">Hiện đếm ngược Noel</label></div>
-    <p class="small" style="margin-top:6px">Cài đặt này lưu riêng trên từng thiết bị. Thử hình nền Noel ở mục Hình nền (2 ô cuối).</p></div>
+    <p class="small" style="margin-top:6px">Cài đặt này lưu riêng trên từng thiết bị. Hình nền Noel và kiểu macOS nằm ở các ô cuối của mục Hình nền.</p></div>
    <div class="sec"><h3>🔐 Tài khoản</h3>
     <p class="small">Email: <b>${esc(user.email)}</b><br>Gói: <b>${esc(PLAN_LB[planName()] || planName())}</b> (${planGB()} GB lưu trữ)${planInfoHtml()}</p>
     <label style="display:block;margin-top:10px">Đổi mật khẩu mới</label><input type="password" id="np" autocomplete="new-password" placeholder="Mật khẩu mới (từ 6 ký tự)">
