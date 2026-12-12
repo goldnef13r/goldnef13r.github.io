@@ -8,7 +8,7 @@
 <title>GNwebOS</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖥️%3C/text%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif}
 :root{color-scheme:light only;--sb:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));--st:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}
 html,body{height:100%;overflow:hidden}
 body{background:radial-gradient(120% 90% at 85% 15%,#7a14d6 0,transparent 55%),radial-gradient(90% 80% at 15% 90%,#00c6f2 0,transparent 60%),radial-gradient(80% 60% at 40% 25%,#ffd7c2 0,transparent 55%),linear-gradient(135deg,#f58a3a,#b142d8 50%,#4a1fc6);color:#1a1a1a;background-size:cover;background-position:center;background-repeat:no-repeat}
@@ -300,7 +300,7 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 #wg{position:absolute;inset:0;z-index:3;pointer-events:none}
 #wn{position:absolute;right:14px;bottom:calc(86px + var(--sb));z-index:9000;width:300px;max-width:calc(100% - 28px);pointer-events:none}
 #os.dockhide #wn{bottom:calc(14px + var(--sb))}
-.wgc{pointer-events:auto;position:absolute;cursor:grab;color:#fff;border-radius:24px;padding:14px 16px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9);border:1px solid rgba(255,255,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);font-size:.85rem;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.28);user-select:none;touch-action:none;transition:transform .15s,box-shadow .15s}
+.wgc{pointer-events:auto;position:absolute;cursor:grab;color:#fff;border-radius:22px;padding:14px 16px;background:linear-gradient(145deg,rgba(255,255,255,calc(var(--wa,.62)*.4)),rgba(255,255,255,calc(var(--wa,.62)*.12)));-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9);border:1px solid rgba(255,255,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);font-size:.85rem;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.28);user-select:none;touch-action:none;transition:transform .15s,box-shadow .15s}
 #wn .wgc{position:relative;cursor:default;touch-action:auto}
 .wgc.drag{cursor:grabbing;transform:scale(1.03);box-shadow:0 22px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6);transition:none}
 .wgc .hv{opacity:0;transition:opacity .2s}.wgc:hover .hv{opacity:1}
@@ -339,26 +339,28 @@ pre.txt{text-align:left;white-space:pre-wrap;word-break:break-word;max-height:22
 .toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#1e8449;color:#fff;padding:10px 16px;border-radius:10px;z-index:30000;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:.95rem}
 .toast.bad{background:#c0392b}
 /* ===== Liquid glass ===== */
-.win{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(38px) saturate(2);backdrop-filter:blur(38px) saturate(2);border:1px solid rgba(255,255,255,.55);border-radius:22px;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 30px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.2)}
+.win{background:rgba(255,255,255,var(--wa,.62));-webkit-backdrop-filter:blur(38px) saturate(2);backdrop-filter:blur(38px) saturate(2);border:1px solid rgba(255,255,255,.55);border-radius:16px;box-shadow:0 0 0 .75px rgba(0,0,0,.28),0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.2)}
 .win:not(.act){box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 12px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.6)}
 .win.max{border-radius:0}
-.win header{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.14));border-bottom:1px solid rgba(255,255,255,.4);height:50px;color:#202026}
+.win header{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.14));border-bottom:1px solid rgba(0,0,0,.08);height:46px;color:#202026}
 .win:not(.act) header{background:rgba(255,255,255,.2)}
 .win header .tl{background:rgba(255,255,255,.42);padding:6px 10px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.12)}
 .win .body{background:transparent}
-#dock{background:linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.52);border-radius:30px;-webkit-backdrop-filter:blur(34px) saturate(2.1);backdrop-filter:blur(34px) saturate(2.1);box-shadow:0 18px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18)}
+#dock{background:linear-gradient(rgba(255,255,255,calc(var(--wa,.62)*.5)),rgba(255,255,255,calc(var(--wa,.62)*.2)));border:1px solid rgba(255,255,255,.52);border-radius:30px;-webkit-backdrop-filter:blur(34px) saturate(2.1);backdrop-filter:blur(34px) saturate(2.1);box-shadow:0 18px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18)}
 #menu{background:linear-gradient(rgba(40,40,56,.5),rgba(24,24,36,.55));border:1px solid rgba(255,255,255,.32);border-radius:30px;-webkit-backdrop-filter:blur(40px) saturate(2);backdrop-filter:blur(40px) saturate(2);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-#mbm{background:rgba(250,250,254,.62);border:1px solid rgba(255,255,255,.6);border-radius:16px;-webkit-backdrop-filter:blur(38px) saturate(2);backdrop-filter:blur(38px) saturate(2);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+#mbm{background:rgba(250,250,254,var(--wa,.62));border:1px solid rgba(255,255,255,.6);border-radius:16px;-webkit-backdrop-filter:blur(38px) saturate(2);backdrop-filter:blur(38px) saturate(2);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
 #dtog{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 /* Giao diện tối */
-#os.dark .win{background:rgba(24,24,28,.68);border-color:rgba(255,255,255,.16);box-shadow:0 0 0 .5px rgba(0,0,0,.5),0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05)}
+#os.dark .win{background:rgba(24,24,28,var(--wad,.68));border-color:rgba(255,255,255,.16);box-shadow:0 0 0 .5px rgba(0,0,0,.5),0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05)}
 #os.dark .win:not(.act){box-shadow:0 0 0 .5px rgba(0,0,0,.5),0 12px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
 #os.dark .win header{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.03));border-bottom-color:rgba(255,255,255,.1);color:#f2f2f5}
 #os.dark .win:not(.act) header{background:rgba(255,255,255,.05)}
 #os.dark .win header .tl{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 #os.dark .win .body{filter:url(#dkf) hue-rotate(180deg)}
 #os.dark .win .body :is(img,video,canvas,iframe,.av,.aic,.avt){filter:hue-rotate(180deg) url(#dki)}
-#os.dark #mbm{background:rgba(44,44,50,.7);border-color:rgba(255,255,255,.16);color:#f2f2f5}
+#os.dark #mbm{background:rgba(44,44,50,var(--wad,.7));border-color:rgba(255,255,255,.16);color:#f2f2f5}
+#mbm button{display:flex;align-items:center;gap:8px}
+.mi-i{display:inline-block;width:16px;text-align:center;opacity:.7;font-size:.8rem}
 #os.dark #mbm hr{border-top-color:rgba(255,255,255,.14)}
 </style>
 </head>
@@ -874,7 +876,7 @@ function openMb(btn, items, right) {
   const m = $('mbm');
   if (!m.hidden && btn.classList.contains('on')) return closeMb();
   closeMb(); btn.classList.add('on');
-  m.innerHTML = items.map((i, n) => i === '-' ? '<hr>' : `<button data-i="${n}">${esc(i[0])}</button>`).join('');
+  m.innerHTML = items.map((i, n) => i === '-' ? '<hr>' : `<button data-i="${n}"><span class="mi-i">${i[2] || ''}</span>${esc(i[0])}</button>`).join('');
   if (right) { m.style.left = 'auto'; m.style.right = '8px'; } else { m.style.right = 'auto'; m.style.left = btn.offsetLeft + 'px'; }
   m.hidden = false;
   m.onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = items[+b.dataset.i][1]; closeMb(); f(); };
@@ -883,9 +885,11 @@ const calOn = () => lsGet('wg_cal', '1') === '1';
 const tgl = (on, t) => (on ? '✓  ' : '     ') + t;
 const closeAct = () => { const k = activeKey(); if (k) wins[k].w.querySelector('.x').click(); };
 const isDark = () => lsGet('theme', 'light') === 'dark';
-const applyTheme = () => $('os').classList.toggle('dark', isDark());
+const glassV = () => { const v = parseFloat(lsGet('glass', '0.5')); return isNaN(v) ? .5 : Math.max(0, Math.min(1, v)); };
+function applyGlass() { const v = glassV(), o = $('os'); o.style.setProperty('--wa', (.3 + .62 * v).toFixed(2)); o.style.setProperty('--wad', (.4 + .5 * v).toFixed(2)); }
+const applyTheme = () => { $('os').classList.toggle('dark', isDark()); applyGlass(); };
 const viewItems = () => [
-  [tgl(isDark(), 'Giao diện tối'), () => { lsSet('theme', isDark() ? 'light' : 'dark'); applyTheme(); }], '-',
+  [tgl(isDark(), 'Giao diện tối'), () => { lsSet('theme', isDark() ? 'light' : 'dark'); applyTheme(); }, '◐'], '-',
   [tgl(snowOn(), 'Tuyết rơi'), () => { const v = !snowOn(); lsSet('noel_snow', v ? '1' : '0'); setSnow(v); }],
   [tgl(cdOn(), 'Đếm ngược Noel'), () => { lsSet('noel_cd', cdOn() ? '0' : '1'); renderWidgets(); }],
   [tgl(calOn(), 'Lịch trên màn hình'), () => { lsSet('wg_cal', calOn() ? '0' : '1'); renderWidgets(); }],
@@ -895,18 +899,18 @@ const viewItems = () => [
 ];
 const winItems = () => {
   const k = activeKey(), open = Object.keys(wins), a = [];
-  if (k) a.push(['Thu nhỏ', () => hide(k)], ['Phóng to / thu lại', () => wins[k].w.classList.toggle('max')], '-');
+  if (k) a.push(['Thu nhỏ', () => hide(k), '–'], ['Phóng to / thu lại', () => wins[k].w.classList.toggle('max'), '⤢'], '-');
   a.push(['Thu nhỏ tất cả', () => open.forEach(x => { if (!wins[x].min) hide(x); })]);
   if (open.length) { a.push('-'); open.forEach(x => a.push([(x === k ? '✓  ' : '     ') + APPS[x].n, () => show(x)])); }
   return a;
 };
 function initMb() {
   const about = () => toast('GNwebOS · hệ điều hành web cho lớp học 🎓');
-  $('mlogo').onclick = e => { e.stopPropagation(); openMb($('mlogo'), [['Giới thiệu GNwebOS', about], '-', ['Cài đặt hệ thống…', () => openApp('settings')], ['Tất cả ứng dụng', toggleMenu], '-', ['Đăng xuất', logout]]); };
+  $('mlogo').onclick = e => { e.stopPropagation(); openMb($('mlogo'), [['Giới thiệu GNwebOS', about], '-', ['Cài đặt hệ thống…', () => openApp('settings'), '⚙'], ['Tất cả ứng dụng', toggleMenu, '▦'], '-', ['Đăng xuất', logout, '⏻']]); };
   $('mapp').onclick = e => { e.stopPropagation(); const k = activeKey();
-    openMb($('mapp'), k ? [['Ẩn ' + APPS[k].n, () => hide(k)], ['Đóng ' + APPS[k].n, closeAct], '-', ['Tất cả ứng dụng', toggleMenu]] : [['Tất cả ứng dụng', toggleMenu], ['Cài đặt…', () => openApp('settings')]]); };
+    openMb($('mapp'), k ? [['Ẩn ' + APPS[k].n, () => hide(k), '–'], ['Đóng ' + APPS[k].n, closeAct, '✕'], '-', ['Tất cả ứng dụng', toggleMenu]] : [['Tất cả ứng dụng', toggleMenu], ['Cài đặt…', () => openApp('settings')]]); };
   document.querySelectorAll('#mb .mm').forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.dataset.m;
-    openMb(b, m === 'file' ? [['Mở ứng dụng…', toggleMenu], ['Đóng cửa sổ', closeAct]] : m === 'view' ? viewItems() : m === 'win' ? winItems() : [['Giới thiệu GNwebOS', about], ['Cài đặt…', () => openApp('settings')]]); });
+    openMb(b, m === 'file' ? [['Mở ứng dụng…', toggleMenu], ['Đóng cửa sổ', closeAct, '✕']] : m === 'view' ? viewItems() : m === 'win' ? winItems() : [['Giới thiệu GNwebOS', about], ['Cài đặt…', () => openApp('settings')]]); });
   $('mwg').onclick = e => { e.stopPropagation(); openMb($('mwg'), wgItems(), true); };
   $('msrch').onclick = e => { e.stopPropagation(); closeMb(); toggleMenu(); };
   $('mcc').onclick = e => { e.stopPropagation(); openMb($('mcc'), viewItems().concat(['-', ['Cài đặt hệ thống…', () => openApp('settings')]]), true); };
@@ -1913,6 +1917,10 @@ function settingsApp(el) {
     <button class="btn alt" id="wb" style="margin:0 0 6px">Tải ảnh nền từ máy</button><input type="file" id="wf" accept="image/*" hidden>
     <label style="display:block;margin-top:8px">Hoặc dán link ảnh</label><input id="pw" placeholder="https://example.com/anh.jpg" value="${/^https?:/i.test(me?.wallpaper || '') && !(me.wallpaper || '').includes('/object/public/wallpapers/') ? esc(me.wallpaper) : ''}">
     <button class="btn alt" id="wl">Dùng link này</button></div>
+   <div class="sec"><h3>🎨 Giao diện</h3>
+    <div class="row" style="margin-top:0"><input type="checkbox" id="thd"><label for="thd" style="font-weight:400">Giao diện tối</label></div>
+    <label style="display:block;margin-top:10px;font-weight:600">Liquid Glass</label>
+    <div style="display:flex;align-items:center;gap:8px"><small>Trong suốt</small><input type="range" id="gls" min="0" max="100" style="flex:1;margin:0"><small>Đục</small></div></div>
    <div class="sec"><h3>🎄 Noel &amp; hiệu ứng</h3>
     <div class="row" style="margin-top:0"><input type="checkbox" id="nsn"><label for="nsn" style="font-weight:400">Tuyết rơi trên màn hình</label></div>
     <div class="row"><input type="checkbox" id="ncd"><label for="ncd" style="font-weight:400">Hiện đếm ngược Noel</label></div>
@@ -1923,6 +1931,8 @@ function settingsApp(el) {
     <button class="btn alt" id="sp">Lưu mật khẩu</button>
     <button class="btn alt" id="lo" style="margin-top:12px">Đăng xuất</button></div>`;
   const $$ = s => el.querySelector(s);
+  $$('#thd').checked = isDark(); $$('#thd').onchange = e => { lsSet('theme', e.target.checked ? 'dark' : 'light'); applyTheme(); };
+  $$('#gls').value = Math.round(glassV() * 100); $$('#gls').oninput = e => { lsSet('glass', e.target.value / 100); applyGlass(); };
   $$('#nsn').checked = snowOn(); $$('#ncd').checked = cdOn();
   $$('#nsn').onchange = e => { lsSet('noel_snow', e.target.checked ? '1' : '0'); setSnow(e.target.checked); };
   $$('#ncd').onchange = e => { lsSet('noel_cd', e.target.checked ? '1' : '0'); renderWidgets(); };
